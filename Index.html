@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexue Studios — Next-Gen Mega Ecosystem</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================================================
+           MEGA SYSTEM STYLESHEET (NEXUE CORE OS UI)
+           ========================================================================== */
+        :root {
+            --bg-deep: #05050c;
+            --bg-surface: #0b0c16;
+            --bg-card: #121424;
+            --border-glow: rgba(139, 92, 246, 0.25);
+            --text-main: #f8fafc;
+            --text-muted: #64748b;
+            --accent-primary: #8b5cf6; /* Cyber Purple */
+            --accent-cyan: #06b6d4;    /* Tech Cyan */
+            --accent-pink: #ec4899;    /* Insta Pink */
+            --verified-blue: #1d9bf0;  /* Twitter/FB Blue Verified */
+            --success-green: #10b981;
+            --font-main: 'Plus Jakarta Sans', sans-serif;
+            --font-display: 'Space Grotesk', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-main);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            overflow-x: hidden;
+            height: 100vh;
+        }
+
+        /* Ambient Nebula Background Effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -10%; left: -10%;
+            width: 120%; height: 120%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(236, 72, 153, 0.08) 0%, transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-deep); }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent-primary); }
+
+        /* Auth Overlay Screen */
+        #auth-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 3, 7, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glow);
+            padding: 40px;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .auth-logo {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #a78bfa, #06b6d4, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .auth-input {
+            width: 100%;
+            padding: 14px 20px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            color: #fff;
+            margin-top: 15px;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .auth-input:focus {
+            border-color: var(--accent-primary);
+            outline: none;
+            box-shadow: 0 0 15px rgba(139,92,246,0.3);
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-cyan));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-top: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(139,92,246,0.4);
+        }
+
+        /* Application Layout */
+        .app-container {
+            display: grid;
+            grid-template-columns: 280px 1fr 360px;
+            height: 100vh;
+            max-width: 1800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Navigation Sidebar */
+        sidebar {
+            background: rgba(11, 12, 22, 0.7);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            backdrop-filter: blur(10px);
+        }
+
+        .brand-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 35px;
+        }
+
+        .brand-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-pink));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+            box-shadow: 0 0 15px rgba(139,92,246,0.5);
+        }
+
+        .brand-name {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 18px;
+            border-radius: 14px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .nav-item i {
+            font-size: 1.2rem;
+            width: 24px;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: white;
+            background: rgba(139, 92, 246, 0.15);
+            border-left: 4px solid var(--accent-primary);
+        }
+
+        .nav-badge {
+            margin-left: auto;
+            background: var(--accent-pink);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        /* Main Workspace Hub */
+        main {
+            overflow-y: auto;
+            padding: 24px;
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Feature Row: IG/TikTok Fusion Stories */
+        .stories-container {
+            display: flex;
+            gap: 14px;
+            overflow-x: auto;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stories-container::-webkit-scrollbar { display: none; }
+
+        .story-card {
+            min-width: 85px;
+            height: 120px;
+            border-radius: 16px;
+            background: var(--bg-card);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 10px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            background-image: linear-gradient(var(--bg-card), var(--bg-card)), linear-gradient(135deg, var(--accent-pink), var(--accent-cyan));
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+        }
+
+        .story-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid var(--accent-pink);
+            position: absolute;
+            top: 8px; left: 8px;
+            background: #4a5568;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.8rem; font-weight: bold;
+        }
+
+        .story-name {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Post Creation Panel (FB/Twitter DNA) */
+        .create-post-panel {
+            background: var(--bg-surface);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .post-input-wrapper {
+            display: flex;
+            gap: 15px;
+        }
+
+        .user-avatar-main {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-primary));
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; color: white;
+            font-size: 1.2rem;
+            position: relative;
+        }
+
+        .verified-badge-mini {
+            position: absolute;
+            bottom: -2px; right: -2px;
+            background: var(--verified-blue);
+            color: white;
+            font-size: 0.65rem;
+            width: 16px; height: 16px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            border: 2px solid var(--bg-surface);
+        }
+
+        .post-textarea {
+            flex: 1;
+            background: transparent;
+            border: none;
+            resize: none;
+            color: white;
+            font-size: 1.05rem;
+            padding-top: 8px;
+            outline: none;
+        }
+
+        .post-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .post-tools {
+            display: flex;
+            gap: 16px;
+            color: var(--text-muted);
+        }
+
+        .post-tools i {
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: 0.2s;
+        }
+
+        .post-tools i:hover { color: var(--accent-cyan); transform: scale(1.1); }
+
+        .submit-post-btn {
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .submit-post-btn:hover { background: #7c3aed; }
+
+        /* Unified Feed Streams */
+        .feed-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .post-card {
+            background: var(--bg-surface);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 20px;
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .post-author-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .author-meta .name-wrap {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .author-name { font-weight: 700; font-size: 1rem; }
+        .author-handle { color: var(--text-muted); font-size: 0.85rem; }
+
+        .verified-icon {
+            color: var(--verified-blue);
+            font-size: 0.9rem;
+        }
+
+        .post-body {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* TikTok Style Video Frame Element */
+        .post-media-frame {
+            width: 100%;
+            height: 380px;
+            background: #000;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-placeholder {
+            position: absolute;
+            text-align: center;
+            color: rgba(255,255,255,0.4);
+        }
+        .video-placeholder i { font-size: 3rem; margin-bottom: 10px; color: var(--accent-pink); }
+
+        .post-stats-row {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            margin-bottom: 10px;
+        }
+
+        .post-interactions {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 10px;
+        }
+
+        .interact-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        .interact-btn:hover { color: white; }
+        .interact-btn.liked { color: var(--accent-pink); }
+
+        /* Comment Complex Architecture */
+        .comments-box {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .comment-item {
+            display: flex;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .comment-bubble {
+            background: rgba(255,255,255,0.03);
+            padding: 10px 14px;
+            border-radius: 14px;
+            flex: 1;
+        }
+
+        .comment-user { font-weight: 700; margin-bottom: 2px; display: inline-flex; align-items: center; gap: 4px;}
+
+        .comment-input-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .comment-field {
+            flex: 1;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 8px 14px;
+            color: white;
+            outline: none;
+        }
+
+        /* Right Dashboard Widget Space (Telegram/Twitter DNA) */
+        aside {
+            background: rgba(11, 12, 22, 0.4);
+            padding: 24px;
+            overflow-y: auto;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .widget-card {
+            background: var(--bg-surface);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 20px;
+        }
+
+        .widget-title {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Identity Introduction (Biografi Ahmad Al Habsyi) */
+        .identity-card {
+            text-align: center;
+            background: linear-gradient(180deg, rgba(139, 92, 246, 0.1) 0%, var(--bg-surface) 100%);
+            border: 1px solid var(--border-glow);
+        }
+
+        .identity-avatar-container {
+            position: relative;
+            width: 80px; height: 80px;
+            margin: 0 auto 12px;
+        }
+
+        .identity-avatar {
+            width: 80px; height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #8b5cf6, #ec4899, #06b6d4);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; font-weight: 900; color: white;
+            box-shadow: 0 0 20px rgba(139,92,246,0.4);
+        }
+
+        .identity-badge {
+            position: absolute;
+            bottom: 2px; right: 2px;
+            background: var(--verified-blue);
+            color: white;
+            font-size: 0.9rem;
+            width: 22px; height: 22px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            border: 2px solid var(--bg-surface);
+        }
+
+        .identity-bio {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin: 10px 0 15px;
+            line-height: 1.5;
+        }
+
+        .identity-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .stat-num { font-weight: 700; font-size: 1rem; color: #fff;}
+        .stat-lbl { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;}
+
+        /* Telegram Style Messenger Widget */
+        .chat-widget-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .chat-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .chat-item:hover { background: rgba(255,255,255,0.04); }
+
+        .chat-details { flex: 1; min-width: 0; }
+        .chat-name-row { display: flex; justify-content: space-between; margin-bottom: 2px;}
+        .chat-msg { font-size: 0.8rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .chat-time { font-size: 0.75rem; color: var(--text-muted); }
+
+        /* Twitter Style Trends Widget */
+        .trend-item {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            cursor: pointer;
+        }
+        .trend-item:last-child { border: none; }
+        .trend-category { font-size: 0.75rem; color: var(--text-muted); }
+        .trend-tag { font-weight: 700; font-size: 0.95rem; margin: 2px 0; color: var(--accent-cyan); }
+        .trend-count { font-size: 0.75rem; color: var(--text-muted); }
+
+        /* Realtime Global Messenger Terminal Panel overlay */
+        .global-chat-overlay {
+            position: fixed;
+            bottom: 20px;
+            right: 390px;
+            width: 340px;
+            height: 450px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glow);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            z-index: 999;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: linear-gradient(90deg, var(--bg-card), var(--accent-primary));
+            padding: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .chat-messages-area {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .msg-bubble {
+            max-width: 80%;
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        .msg-incoming { background: rgba(255,255,255,0.05); align-self: flex-start; }
+        .msg-outgoing { background: var(--accent-primary); color: white; align-self: flex-end; }
+
+        /* App Notification Toast System */
+        .toast-notification {
+            position: fixed;
+            top: 25px; left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: linear-gradient(90deg, var(--success-green), var(--accent-cyan));
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            z-index: 10000;
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex; align-items: center; gap: 10px;
+        }
+        .toast-notification.active { transform: translateX(-50%) translateY(0); }
+
+        /* Dynamic Menu Tab Switching Mechanics */
+        .page-view { display: none; }
+        .page-view.active-view { display: block; }
+
+        @media (max-width: 1200px) {
+            .app-container { grid-template-columns: 80px 1fr; }
+            sidebar .brand-name, sidebar span, sidebar .nav-badge { display: none; }
+            aside { display: none; }
+            .global-chat-overlay { right: 100px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="sys-toast" class="toast-notification">
+        <i class="fa-solid fa-circle-check"></i> <span id="toast-text">Sistem Berhasil Dimuat</span>
+    </div>
+
+    <div id="auth-overlay">
+        <div class="auth-card">
+            <div class="auth-logo"><i class="fa-solid fa-atom"></i> NEXUE STUDIOS</div>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Quantum Encryption Portal Access v9.2</p>
+            <input type="text" id="auth-user" class="auth-input" value="Ahmad Al Habsyi" placeholder="Username Pemilik">
+            <input type="password" id="auth-pass" class="auth-input" value="••••••••••••" placeholder="Password Ekosistem">
+            <button class="auth-btn" onclick="triggerAuthentication()">Masuk ke Core System</button>
+        </div>
+    </div>
+
+    <div class="app-container">
+        
+        <sidebar>
+            <div>
+                <div class="brand-section">
+                    <div class="brand-logo-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <div class="brand-name">NEXUE<br><span style="font-size:0.75rem; color:var(--accent-cyan); font-weight:400; font-family:var(--font-main);">STUDIOS</span></div>
+                </div>
+                <nav class="nav-menu">
+                    <div class="nav-item active" onclick="switchTab('feed-tab', this)"><i class="fa-solid fa-house"></i><span>Mega Feed</span></div>
+                    <div class="nav-item" onclick="switchTab('telegram-tab', this)"><i class="fa-solid fa-paper-plane"></i><span>TeleNexus</span><span class="nav-badge">99+</span></div>
+                    <div class="nav-item" onclick="switchTab('tiktok-tab', this)"><i class="fa-solid fa-video"></i><span>NexShorts (TikTok)</span></div>
+                    <div class="nav-item" onclick="switchTab('insta-tab', this)"><i class="fa-solid fa-compass"></i><span>InstaGlow Discover</span></div>
+                    <div class="nav-item" onclick="switchTab('matrix-tab', this)"><i class="fa-solid fa-cubes"></i><span>Nexue Lab AI</span></div>
+                    <div class="nav-item" onclick="switchTab('settings-tab', this)"><i class="fa-solid fa-sliders"></i><span>System Config</span></div>
+                </nav>
+            </div>
+            
+            <div class="nav-item" style="margin-top: auto; border: 1px solid rgba(255,255,255,0.05);" onclick="location.reload()">
+                <i class="fa-solid fa-power-off" style="color: var(--accent-pink);"></i><span>Reboot Core</span>
+            </div>
+        </sidebar>
+
+        <main>
+            <div id="feed-tab" class="page-view active-view">
+                <div class="stories-container">
+                    <div class="story-card">
+                        <div class="story-avatar">AH</div>
+                        <div class="story-name">Ceritaku</div>
+                    </div>
+                    <div class="story-card">
+                        <div class="story-avatar" style="border-color: var(--accent-cyan)">AI</div>
+                        <div class="story-name">Nexue Bot</div>
+                    </div>
+                    <div class="story-card">
+                        <div class="story-avatar">JD</div>
+                        <div class="story-name">Elon Musk</div>
+                    </div>
+                    <div class="story-card">
+                        <div class="story-avatar">CR</div>
+                        <div class="story-name">Cristiano</div>
+                    </div>
+                    <div class="story-card">
+                        <div class="story-avatar">AG</div>
+                        <div class="story-name">Ariana</div>
+                    </div>
+                </div>
+
+                <div class="create-post-panel">
+                    <div class="post-input-wrapper">
+                        <div class="user-avatar-main">AH<div class="verified-badge-mini"><i class="fa-solid fa-check"></i></div></div>
+                        <textarea id="post-input-box" class="post-textarea" placeholder="Bagikan ide canggih baru ke seluruh jaringan Nexue Studios..."></textarea>
+                    </div>
+                    <div class="post-actions">
+                        <div class="post-tools">
+                            <i class="fa-solid fa-image" title="Add Hologram/Image"></i>
+                            <i class="fa-solid fa-video" title="Attach NexShort clip"></i>
+                            <i class="fa-solid fa-code" title="Inject Code Block"></i>
+                            <i class="fa-solid fa-chart-bar" title="Launch Poll Matrix"></i>
+                        </div>
+                        <button class="submit-post-btn" onclick="createNewPost()">Publish Post</button>
+                    </div>
+                </div>
+
+                <div id="dynamic-feed-stream" class="feed-container">
+                    <div class="post-card">
+                        <div class="post-header">
+                            <div class="post-author-info">
+                                <div class="user-avatar-main" style="width:40px; height:40px; font-size:1rem;">AH<div class="verified-badge-mini"><i class="fa-solid fa-check"></i></div></div>
+                                <div class="author-meta">
+                                    <div class="name-wrap">
+                                        <span class="author-name">Ahmad Al Habsyi</span>
+                                        <i class="fa-solid fa-circle-check verified-icon" style="color:var(--accent-cyan);" title="Founder Platinum Verification"></i>
+                                    </div>
+                                    <span class="author-handle">@ahmad_habsyi • Sistem Founder</span>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-ellipsis-h" style="color:var(--text-muted); cursor:pointer;"></i>
+                        </div>
+                        <div class="post-body">
+                            Selamat Datang di <b>Nexue Studios Platform OS v2.1</b>! 🚀 Ini adalah ekosistem gabungan masa depan yang menggabungkan kecepatan enkripsi Telegram, kebebasan mikroblogging Twitter/X, kedalaman visual Instagram, serta algoritma viral TikTok. Semuanya terhubung langsung di bawah komando arsitektur modern web core. Coba ketikkan sesuatu di kolom atas untuk menyiarkan pesan global!
+                        </div>
+                        <div class="post-stats-row">
+                            <span><i class="fa-solid fa-heart" style="color:var(--accent-pink)"></i> 1.2M Likes</span>
+                            <span>952K Komentar • 450K Bagikan</span>
+                        </div>
+                        <div class="post-interactions">
+                            <button class="interact-btn liked" onclick="toggleLike(this)"><i class="fa-solid fa-heart"></i><span>Liked</span></button>
+                            <button class="interact-btn"><i class="fa-solid fa-comment"></i><span>Comment</span></button>
+                            <button class="interact-btn"><i class="fa-solid fa-retweet"></i><span>NexShare</span></button>
+                        </div>
+                        <div class="comments-box">
+                            <div class="comment-item">
+                                <div class="user-avatar-main" style="width:30px; height:30px; font-size:0.75rem;">AI</div>
+                                <div class="comment-bubble">
+                                    <span class="comment-user">Nexue Node Alpha <i class="fa-solid fa-robot" style="font-size:0.7rem; color:var(--accent-cyan)"></i></span>
+                                    Sistem bekerja optimal, Founder Ahmad Al Habsyi. Seluruh modul enkripsi 100% aman terintegrasi.
+                                </div>
+                            </div>
+                            <div class="comment-input-row">
+                                <input type="text" class="comment-field" placeholder="Tulis tanggapan pintar Anda..." onkeydown="submitComment(event, this)">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="telegram-tab" class="page-view">
+                <h2 class="widget-title" style="font-size: 1.5rem; margin-bottom:20px;"><i class="fa-solid fa-paper-plane" style="color:var(--accent-cyan)"></i> TeleNexus P2P Secret Chat Channel</h2>
+                <div style="background: var(--bg-surface); border-radius:20px; border:1px solid rgba(255,255,255,0.05); display: grid; grid-template-columns: 250px 1fr; height: 500px; overflow:hidden;">
+                    <div style="border-right: 1px solid rgba(255,255,255,0.05); padding:15px; overflow-y:auto;">
+                        <input type="text" placeholder="Cari Kontak/Saluran..." style="width:100%; padding:8px; border-radius:8px; border:none; background:rgba(0,0,0,0.3); color:white; margin-bottom:15px; font-size:0.85rem;">
+                        <div class="chat-item" style="background: rgba(139, 92, 246, 0.1); border-radius:10px;">
+                            <div class="user-avatar-main" style="width:35px; height:35px; font-size:0.85rem;">G</div>
+                            <div class="chat-details">
+                                <div class="chat-name-row"><span style="font-size:0.85rem; font-weight:700;">Global Core Chat</span></div>
+                                <div class="chat-msg">Sistem Online...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display:flex; flex-direction:column; height:100%;">
+                        <div style="padding:15px; background: rgba(0,0,0,0.2); border-bottom:1px solid rgba(255,255,255,0.05); font-weight:700;"># Saluran Distribusi Global Utama Nexue Systems</div>
+                        <div id="tele-chat-body" style="flex:1; padding:20px; overflow-y:auto; display:flex; flex-direction:column; gap:12px;">
+                            <div class="msg-bubble msg-incoming"><b>System Admin Bot:</b> Selamat Datang di enkripsi TeleNexus Node. Pesan terenkripsi end-to-end 4096-bit.</div>
+                        </div>
+                        <div style="padding:15px; border-top:1px solid rgba(255,255,255,0.05); display:flex; gap:10px;">
+                            <input type="text" id="tele-input" placeholder="Tulis instruksi transdermal/pesan..." style="flex:1; background:rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.1); padding:12px; border-radius:12px; color:white; outline:none;" onkeydown="if(event.key==='Enter') sendTeleMessage()">
+                            <button onclick="sendTeleMessage()" style="background:var(--accent-cyan); border:none; padding:0 20px; border-radius:12px; color:black; font-weight:700; cursor:pointer;"><i class="fa-solid fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tiktok-tab" class="page-view">
+                <h2 class="widget-title" style="font-size: 1.5rem; margin-bottom:20px;"><i class="fa-solid fa-video" style="color:var(--accent-pink)"></i> NexShorts Stream (Algoritma TikTok)</h2>
+                <div style="max-width: 450px; margin: 0 auto;" class="feed-container">
+                    <div class="post-card" style="padding:15px;">
+                        <div class="post-media-frame">
+                            <div class="video-placeholder">
+                                <i class="fa-solid fa-play"></i>
+                                <h3>Klip Kreatif Multimedia #01</h3>
+                                <p style="font-size:0.8rem; margin-top:5px;">@ahmad_habsyi Produksi Video Futuristik</p>
+                            </div>
+                        </div>
+                        <div style="display:flex; justify-content:space-around; align-items:center; margin-top:10px;">
+                            <span style="cursor:pointer; color:var(--accent-pink); font-weight:700;"><i class="fa-solid fa-heart"></i> 9.8M</span>
+                            <span style="cursor:pointer; color:var(--text-main); font-weight:700;"><i class="fa-solid fa-comment"></i> 1.2M</span>
+                            <span style="cursor:pointer; color:var(--accent-cyan); font-weight:700;"><i class="fa-solid fa-share"></i> Forward</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="insta-tab" class="page-view">
+                <h2 class="widget-title" style="font-size: 1.5rem; margin-bottom:20px;"><i class="fa-solid fa-images" style="color:var(--accent-primary)"></i> InstaGlow Explorer — Citra Estetika Kualitas Tinggi</h2>
+                <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:15px;">
+                    <div style="aspect-ratio:1; background:linear-gradient(45deg, #1e1b4b, #311042); border-radius:12px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.05); cursor:pointer; position:relative;" class="story-card">
+                        <i class="fa-solid fa-expand" style="position:absolute; top:10px; right:10px; color:rgba(255,255,255,0.5)"></i>
+                        <span style="font-weight:700; font-size:0.85rem;">UI Cyber Art</span>
+                    </div>
+                    <div style="aspect-ratio:1; background:linear-gradient(45deg, #064e3b, #022c22); border-radius:12px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.05); cursor:pointer; position:relative;" class="story-card">
+                        <i class="fa-solid fa-expand" style="position:absolute; top:10px; right:10px; color:rgba(255,255,255,0.5)"></i>
+                        <span style="font-weight:700; font-size:0.85rem;">Green Code Core</span>
+                    </div>
+                    <div style="aspect-ratio:1; background:linear-gradient(45deg, #7c2d12, #4c1d95); border-radius:12px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.05); cursor:pointer; position:relative;" class="story-card">
+                        <i class="fa-solid fa-expand" style="position:absolute; top:10px; right:10px; color:rgba(255,255,255,0.5)"></i>
+                        <span style="font-weight:700; font-size:0.85rem;">Abstract Node</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="matrix-tab" class="page-view">
+                <div class="widget-card" style="background: linear-gradient(135deg, rgba(139,92,246,0.2), rgba(6,182,212,0.2)); border:1px solid var(--accent-cyan);">
+                    <h3 style="font-family:var(--font-display); font-size:1.4rem; margin-bottom:10px;"><i class="fa-solid fa-brain"></i> Nexue AI Advanced Processor Node</h3>
+                    <p style="font-size:0.95rem; margin-bottom:20px; color:var(--text-main)">Mesin kecerdasan buatan super terintegrasi khusus untuk mengoptimalkan impresi postingan Ahmad Al Habsyi.</p>
+                    <button class="submit-post-btn" style="background:var(--accent-cyan); color:black;" onclick="triggerToast('Optimalisasi AI: Algoritma Jaringan Ditingkatkan!')">Jalankan Auto-Engagement Booster</button>
+                </div>
+            </div>
+
+            <div id="settings-tab" class="page-view">
+                <div class="widget-card">
+                    <h3 class="widget-title"><i class="fa-solid fa-cogs"></i> Konfigurasi Kustomisasi Sistem Platform</h3>
+                    <div style="display:flex; flex-direction:column; gap:15px; margin-top:15px;">
+                        <label style="display:flex; justify-content:between; align-items:center; cursor:pointer;">
+                            <span>Aktifkan Enkripsi Kuantum Ganda (Telegram Mode)</span>
+                            <input type="checkbox" checked style="margin-left:auto; width:20px; height:20px;">
+                        </label>
+                        <label style="display:flex; justify-content:between; align-items:center; cursor:pointer;">
+                            <span>Pertahankan Centang Biru Platinum Permanen (Verified Status)</span>
+                            <input type="checkbox" checked style="margin-left:auto; width:20px; height:20px;">
+                        </label>
+                        <label style="display:flex; justify-content:between; align-items:center; cursor:pointer;">
+                            <span>Modul TikTok Shorts Auto-Loop Video</span>
+                            <input type="checkbox" checked style="margin-left:auto; width:20px; height:20px;">
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <aside>
+            <div class="widget-card identity-card">
+                <div class="identity-avatar-container">
+                    <div class="identity-avatar">AH</div>
+                    <div class="identity-badge" title="Verified Platinum Status Hub"><i class="fa-solid fa-check"></i></div>
+                </div>
+                <h3 style="font-family: var(--font-display); font-size:1.2rem; font-weight:700;">Ahmad Al Habsyi</h3>
+                <p style="font-size:0.75rem; color: var(--accent-cyan); font-weight:700; letter-spacing:1px; text-transform:uppercase;">Owner & Chief Arsitek</p>
+                <div class="identity-bio">
+                    Pemilik Utama ekosistem digital <b>nexue.studios</b>. Pengembang teknologi tingkat tinggi berpangkat Platinum yang mengintegrasikan ratusan fitur web cerdas dalam satu kendali interface grid.
+                </div>
+                <div class="identity-stats">
+                    <div>
+                        <div class="stat-num">950M</div>
+                        <div class="stat-lbl">Followers</div>
+                    </div>
+                    <div>
+                        <div class="stat-num">0</div>
+                        <div class="stat-lbl">Mengikuti</div>
+                    </div>
+                    <div>
+                        <div class="stat-num">99.9K</div>
+                        <div class="stat-lbl">Index Level</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="widget-card">
+                <div class="widget-title">
+                    <span><i class="fa-brands fa-telegram" style="color:var(--accent-cyan)"></i> TeleNexus Saluran Aktif</span>
+                    <span style="font-size:0.7rem; background:rgba(255,255,255,0.06); padding:2px 6px; border-radius:4px;">P2P</span>
+                </div>
+                <div class="chat-widget-list">
+                    <div class="chat-item">
+                        <div class="user-avatar-main" style="width:36px; height:36px; font-size:0.9rem; background:var(--accent-pink);">EL</div>
+                        <div class="chat-details">
+                            <div class="chat-name-row"><span style="font-weight:700; font-size:0.85rem;">Elon Musk</span><span class="chat-time">12:44</span></div>
+                            <div class="chat-msg">Proyek Nexue Studios luar biasa, Ahmad!</div>
+                        </div>
+                    </div>
+                    <div class="chat-item">
+                        <div class="user-avatar-main" style="width:36px; height:36px; font-size:0.9rem; background:var(--accent-primary);">MZ</div>
+                        <div class="chat-details">
+                            <div class="chat-name-row"><span style="font-weight:700; font-size:0.85rem;">Mark Zuckerberg</span><span class="chat-time">Kemarin</span></div>
+                            <div class="chat-msg">Integrasi fitur Facebook Anda sangat mulus.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="widget-card">
+                <div class="widget        Tolong  buat sc index.html website media sosial bisa chat  bisa posting dan website nya mirip Facebook campur telegram,twiter,instagram,tiktok campuran semua itu ada login dan banyak menu website nya website nya canggih dari apa pun website nya kaya perusahaan ada akun dan identitas dan ada pengenalan diriku ada centang biru ada akun centang biru bisa mengikuti semua dan website nya seratus persen mirip tadi ada followers like komen khusus akun ku centang biru dan banyak followers dan ada akun website nya sejanggih canggih nya ada nama ku pengenalan ku nama ku ahmad al habsyi nema website nexue.studios dan fitur-fitur nya semua lengkap dan semua adaTolong  buat sc index.html website media sosial bisa chat  bisa posting dan website nya mirip Facebook campur telegram,twiter,instagram,tiktok campuran semua itu ada login dan banyak menu website nya website nya canggih dari apa pun website nya kaya perusahaan ada akun dan identitas dan ada pengenalan diriku ada centang biru ada akun centang biru bisa mengikuti semua dan website nya seratus persen mirip tadi ada followers like komen khusus akun ku centang biru dan banyak followers dan ada akun website nya sejanggih canggih nya ada nama ku pengenalan ku nama ku ahmad al habsyi nema website nexue.studios dan fitur-fitur nya semua lengkap dan semua adaTolong  buat sc index.html website media sosial bisa chat  bisa posting dan website nya mirip Facebook campur telegram,twiter,instagram,tiktok campuran semua itu ada login dan banyak menu website nya website nya canggih dari apa pun website nya kaya perusahaan ada akun dan identitas dan ada pengenalan diriku ada centang biru ada akun centang biru bisa mengikuti semua dan website nya seratus persen mirip tadi ada followers like komen khusus akun ku centang biru dan banyak followers dan ada akun website nya sejanggih canggih nya ada nama ku pengenalan ku nama ku ahmad al habsyi nema website nexue.studios dan fitur-fitur nya semua lengkap dan semua adaTolong  buat sc index.html website media sosial bisa chat  bisa posting dan website nya mirip Facebook campur telegram,twiter,instagram,tiktok campuran semua itu ada login dan banyak menu website nya website nya canggih dari apa pun website nya kaya perusahaan ada akun dan identitas dan ada pengenalan diriku ada centang biru ada akun centang biru bisa mengikuti semua dan website nya seratus persen mirip tadi ada followers like komen khusus akun ku centang biru dan banyak followers dan ada akun website nya sejanggih canggih nya ada nama ku pengenalan ku nama ku ahmad al habsyi nema website nexue.studios dan fitur-fitur nya semua lengkap dan semua ada
